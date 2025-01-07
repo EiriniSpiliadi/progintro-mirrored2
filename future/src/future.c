@@ -37,7 +37,7 @@ double moving_average(Listptr list, long long int window_size){
 
 int main  (int argc, char *argv[]){
     if (argc != 2 && argc!=4) {
-        printf("Usage: %s  <filename> [--window N (default: 50)]\n", argv[0]);
+        printf("Usage: %s <filename> [--window N (default: 50)]\n", argv[0]);
         return 1;
     }
     FILE *fileptr = fopen("values.txt", "r");
