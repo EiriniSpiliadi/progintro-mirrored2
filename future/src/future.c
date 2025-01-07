@@ -56,7 +56,7 @@ int main  (int argc, char *argv[]){
         return 1;
     }
 
-    int i;
+    double i;
     Listptr list=NULL;
     while (fscanf(fileptr, "%d", &i) == 1){
         insert_at_start(&list,i);
