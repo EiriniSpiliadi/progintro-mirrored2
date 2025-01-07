@@ -10,7 +10,7 @@
   5. Bibliography/References
 
 ### *1. OVERVIEW*
-
+This program is an attempt to simulate the **Simple Moving Average**. More specifically, this algorithm is used to calculate the average of certain numbers, given the fact that a file might contain  For more information, you can visit: https://progintro.github.io/assets/pdf/hw2.pdf
 
 
 
