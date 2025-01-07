@@ -58,7 +58,7 @@ int main  (int argc, char *argv[]){
 
     double i;
     Listptr list=NULL;
-    while (fscanf(fileptr, "%d", &i) == 1){
+    while (fscanf(fileptr, "%le", &i) == 1){
         insert_at_start(&list,i);
     }
     printf("The moving average is: %f \n", moving_average(list, window_size));
