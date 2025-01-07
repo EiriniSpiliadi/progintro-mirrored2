@@ -22,3 +22,5 @@
 
 
 https://www.geeksforgeeks.org/c-fopen-function-with-examples/
+
+https://www.geeksforgeeks.org/scanf-and-fscanf-in-c/
