@@ -31,7 +31,7 @@ double moving_average(Listptr list, long long int window_size){
         count++; 
         current = current->next; 
     }
-    if (count > window_size) {
+    if (count < window_size) {
         printf("Window is too large\n");
         return 0; // Return 0 to indicate an error
     }
