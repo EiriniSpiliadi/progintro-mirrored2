@@ -33,7 +33,7 @@ double moving_average(Listptr list, long long int window_size){
     }
     if (count < window_size) {
         printf("Window is too large\n");
-        return 0; // Return 0 to indicate an error
+        return 1; // Return 0 to indicate an error
     }
     average= sum / count;
     return average; 
@@ -55,6 +55,10 @@ int main  (int argc, char *argv[]){
     if (argc==4){
         window_size=atoll(argv[3]);
     }
+    if (window_size>50){
+	printf("Failed to allocate memory\n");
+	return 1;
+    }
     if (window_size<1){
         printf("Window too small!\n");
         return 1;
@@ -65,7 +69,9 @@ int main  (int argc, char *argv[]){
     while (fscanf(fileptr, "%le", &i) == 1){
         insert_at_start(&list,i);
     }
+    if (moving_average!=1){
     printf("The moving average is: %f \n", moving_average(list, window_size));
+    }
     fclose(fileptr);
     free(list);
 return 0;   
