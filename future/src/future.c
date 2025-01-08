@@ -56,7 +56,7 @@ int main  (int argc, char *argv[]){
         window_size=atoll(argv[3]);
     }
     if (window_size>50){
-	printf("Failed to allocate memory\n");
+	printf("Failed to allocate window memory\n");
 	return 1;
     }
     if (window_size<1){
