@@ -69,7 +69,7 @@ int main  (int argc, char *argv[]){
     while (fscanf(fileptr, "%le", &i) == 1){
         insert_at_start(&list,i);
     }
-    if (moving_average!=1){
+    if (moving_average(list, window_size)!=1){
     printf("The moving average is: %f \n", moving_average(list, window_size));
     }
     fclose(fileptr);
