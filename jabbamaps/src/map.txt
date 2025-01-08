@@ -1,0 +1,10 @@
+Athens-Kastoria: 467
+Athens-Alexandroupoli: 800
+Athens-Corinth: 82
+Athens-Grevena: 403
+Kastoria-Grevena: 76
+Kastoria-Corinth: 487
+Kastoria-Alexandroupoli: 488
+Grevena-Alexandroupoli: 463
+Grevena-Corinth: 418
+Alexandroupoli-Corinth: 830
