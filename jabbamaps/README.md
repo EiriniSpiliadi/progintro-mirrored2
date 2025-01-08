@@ -13,5 +13,13 @@
 
 
 
+https://www.geeksforgeeks.org/c-program-to-sort-an-array-in-ascending-order/
+https://www.geeksforgeeks.org/fprintf-in-c/
+https://www.geeksforgeeks.org/scanf-and-fscanf-in-c/
+https://www.geeksforgeeks.org/c-fopen-function-with-examples/
+https://github.com/progintro/data/blob/main/text/tatooine.txt
+
+GIA TO FUTURE: https://www.geeksforgeeks.org/program-to-find-simple-moving-average-set-2/
+
 
 https://www.geeksforgeeks.org/shortest-path-algorithm-in-c/
