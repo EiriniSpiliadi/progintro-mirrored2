@@ -26,7 +26,7 @@ double moving_average(Listptr list, long long int window_size){
     double count = 0;
     double average;
     Listptr current = list;
-    while (current != NULL && count<=window_size) {
+    while (current != NULL && count<window_size) {
         sum += current->data; 
         count++; 
         current = current->next; 
@@ -51,7 +51,7 @@ int main  (int argc, char *argv[]){
     if (argc==4){
         window_size=atoll(argv[3]);
     }
-    if (window_size<=0){
+    if (window_size<1){
         printf("Window too small!\n");
         return 1;
     }

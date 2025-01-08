@@ -1,0 +1,4 @@
+/*File: future.c*/
+#include <stdio.h>
+#include <stdlib.h>
+    printf("The moving average is: %f \n", moving_average(list, window_size));
