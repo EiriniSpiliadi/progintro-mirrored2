@@ -37,11 +37,13 @@ double moving_average(Listptr list, long long int window_size){
     double sum = 0;
     double average;
     Listptr current = list;				//This command indicate 
-    while (current != NULL && count<window_size) {
+    long long int count=0;
+    while (count<window_size) {
         sum += current->data;
-        current = current->next; 
+        current = current->next;
+	count++; 
     }
-    average= sum / count;
+    average= sum / window_size;
     return average; 
 }
 
@@ -75,10 +77,11 @@ int main  (int argc, char *argv[]){
     }
 
     double i;
-    int count=0;
+    long long int count=0;
     Listptr list=NULL;
     while (fscanf(fileptr, "%le", &i) == 1){
         insert_at_start(&list,i);
+	count++;
     }
     if (moving_average(list, window_size)!=1){
    	 printf(" %f \n", moving_average(list, window_size));
