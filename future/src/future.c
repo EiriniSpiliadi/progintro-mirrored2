@@ -22,7 +22,7 @@ void insert_at_start(Listptr *list, double data){
     newnode->data = data;				//The data are inserted to the new node.
     newnode->next = *list;				//The pointer for the list is showing to the next position. 
     *list=newnode;					//The list is now showing to the next node.
-    printf("%lf\n", newnode->data);
+   
      return;
 }
 //End of the function: insert_at_start
@@ -71,7 +71,7 @@ int main  (int argc, char *argv[]){
         window_size=atoll(argv[3]);
     }
     if (window_size<1){
-        printf("Window too small!\n");
+        fprintf(stderr,"Window too small!\n");
 	fclose(fileptr);
         return 1;
     }
@@ -81,17 +81,16 @@ int main  (int argc, char *argv[]){
     Listptr list=NULL;
     while (fscanf(fileptr, "%lf", &i) == 1){
         insert_at_start(&list,i);
-	printf("%f -> \n", list->data);
 	count++;
     }
     if (count < window_size) {
-        printf("Window is too large!\n");
+        fprintf(stderr,"Window is too large!\n");
         fclose(fileptr);
         return 1; // Return 1 to indicate an error
     }
     printf("%lf \n", list->data);
     if (moving_average(list, window_size)!=1){
-   	 printf(" %f \n", moving_average(list, window_size));
+   	 printf(" %.2f \n", moving_average(list, window_size));
     }
     fclose(fileptr);
     free(list);
