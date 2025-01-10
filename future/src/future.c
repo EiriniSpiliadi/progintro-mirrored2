@@ -1,23 +1,34 @@
 /*File: future.c*/
+/*Author: Eirini Spiliadi*/
+/*This program describes the Simple Moving Average algorithm, which is used in order to predict future results.*/
+
 #include <stdio.h>
-#include <stdlib.h>
-typedef struct listnode *Listptr;
+#include <stdlib.h>			//This library is used for the functions: malloc and atoll
+typedef struct listnode *Listptr;	//The command typedef is used to define our own struct.
+//In this case, our struct ("listnode"), is used in order to create a list.
 struct listnode {
     int data;
     Listptr next;
 };
 
+//This (void) function is called:insert_at_start
+//With this function, every new data given from the user are inserted at the beginning of the list. 
 void insert_at_start(Listptr *list, int data){
-    Listptr newnode =malloc (sizeof(struct listnode)); 
+    Listptr newnode =malloc (sizeof(struct listnode)); 	//The size of the new node is: sizeof(struct listnode). 
     if (newnode==NULL){
-        printf("Failed to allocate memory\n");
+        printf("Failed to allocate memory\n");		//This message indicates that malloc (memory allocation) failed to allocate the required memory.
         return;
     }
-    newnode->data = data;
-    newnode->next = *list;
-    *list=newnode;
+    newnode->data = data;				//The data are inserted to the new node.
+    newnode->next = *list;				//The pointer for the list is showing to the next position. 
+    *list=newnode;					//The list is now showing to the next node.
     return;
 }
+//End of the function: insert_at_start
+
+//This following function is called: moving_average
+//With this function, we are calculating the Simple Moving Average of certain numbers, given a specific window size (=a number that indicates the average that we are counting, starting 
+//from the end of tyhe series of numbers that are given).
 double moving_average(Listptr list, long long int window_size){
     if (list == NULL ) {
         return 0; // If the list is empty, return 0 as average
