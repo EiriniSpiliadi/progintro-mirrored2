@@ -56,7 +56,6 @@ int main  (int argc, char *argv[]){
     if (fileptr == NULL) {
         // If the file cannot be opened, print an error and exit
         fprintf(stderr,"Failed to open this file\n");
-	fclose(fileptr);
         return 1;
     }
     int j;
