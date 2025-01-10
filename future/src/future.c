@@ -14,7 +14,6 @@ struct listnode {
 //This (void) function is called:insert_at_start
 //With this function, every new data given from the user are inserted at the beginning of the list. 
 void insert_at_start(Listptr *list, double data){
-   int count=0;
     Listptr newnode =malloc (sizeof(struct listnode)); 	//The size of the new node is: sizeof(struct listnode). 
     if (newnode==NULL){
         printf("Failed to allocate memory\n");		//This message indicates that malloc (memory allocation) failed to allocate the required memory.
@@ -79,7 +78,7 @@ int main  (int argc, char *argv[]){
     double i;
     long long int count=0;
     Listptr list=NULL;
-    while (fscanf(fileptr, "%le", &i) == 1){
+    while (fscanf(fileptr, "%lf", &i) == 1){
         insert_at_start(&list,i);
 	count++;
     }
