@@ -82,7 +82,7 @@ int main  (int argc, char *argv[]){
     while (feof(fileptr)==0){
      if	(fscanf(fileptr, "%lf", &i)==1){
         insert_at_start(&list,i);
-	printf("%lld < %lld\n", count, window_size);
+	printf("%lld < %lld %f\n", count, window_size, i);
 	count++;
      }
     }
