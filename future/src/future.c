@@ -84,13 +84,14 @@ int main  (int argc, char *argv[]){
 	printf("%f -> \n", list->data);
 	count++;
     }
-    if (moving_average(list, window_size)!=1){
-   	 printf(" %f \n", moving_average(list, window_size));
-    }
     if (count < window_size) {
         printf("Window is too large!\n");
-	fclose(fileptr);
+        fclose(fileptr);
         return 1; // Return 1 to indicate an error
+    }
+    printf("%lf \n", list->data);
+    if (moving_average(list, window_size)!=1){
+   	 printf(" %f \n", moving_average(list, window_size));
     }
     fclose(fileptr);
     free(list);
