@@ -7,13 +7,14 @@
 typedef struct listnode *Listptr;	//The command typedef is used to define our own struct.
 //In this case, our struct ("listnode"), is used in order to create a list.
 struct listnode {
-    int data;
+    double data;
     Listptr next;
 };
 
 //This (void) function is called:insert_at_start
 //With this function, every new data given from the user are inserted at the beginning of the list. 
-void insert_at_start(Listptr *list, int data){
+void insert_at_start(Listptr *list, double data){
+   int count=0;
     Listptr newnode =malloc (sizeof(struct listnode)); 	//The size of the new node is: sizeof(struct listnode). 
     if (newnode==NULL){
         printf("Failed to allocate memory\n");		//This message indicates that malloc (memory allocation) failed to allocate the required memory.
@@ -34,17 +35,11 @@ double moving_average(Listptr list, long long int window_size){
         return 0;     					// return 0 as average.
     }
     double sum = 0;
-    int count = 0;
     double average;
     Listptr current = list;				//This command indicate 
     while (current != NULL && count<window_size) {
-        sum += current->data; 
-        count++; 
+        sum += current->data;
         current = current->next; 
-    }
-    if (count < window_size) {
-        printf("Window is too large!\n");
-        return 1; // Return 0 to indicate an error
     }
     average= sum / count;
     return average; 
@@ -80,12 +75,18 @@ int main  (int argc, char *argv[]){
     }
 
     double i;
+    int count=0;
     Listptr list=NULL;
     while (fscanf(fileptr, "%le", &i) == 1){
         insert_at_start(&list,i);
     }
     if (moving_average(list, window_size)!=1){
    	 printf(" %f \n", moving_average(list, window_size));
+    }
+    if (count < window_size) {
+        printf("Window is too large!\n");
+	fclose(fileptr);
+        return 1; // Return 1 to indicate an error
     }
     fclose(fileptr);
     free(list);
