@@ -62,7 +62,8 @@ int main  (int argc, char *argv[]){
 	fclose(fileptr);
         return 1;
     }
-    if (fscanf(fileptr, "%d")==-1){
+    int j;
+    if (fscanf(fileptr, "%d", &j)==-1){
 	fprintf(stderr, "This file is empty!\n");
 	fclose(fileptr);
 	return 1;
