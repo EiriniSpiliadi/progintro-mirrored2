@@ -84,7 +84,7 @@ int main  (int argc, char *argv[]){
         insert_at_start(&list,i);
 	printf("%lld < %lld\n", count, window_size);
 	count++;
-     }O
+     }
     }
     printf("%f\n", i);
     if (count < window_size) {
