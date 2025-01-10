@@ -81,9 +81,10 @@ int main  (int argc, char *argv[]){
     Listptr list=NULL;
     while (fscanf(fileptr, "%lf", &i) == 1){
         insert_at_start(&list,i);
+	printf("%d < %d\n", count, window_size);
 	count++;
     }
-    if (count > window_size) {
+    if (count < window_size) {
         fprintf(stderr,"Window is too large!\n");
         fclose(fileptr);
         return 1; // Return 1 to indicate an error
