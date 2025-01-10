@@ -72,11 +72,6 @@ int main  (int argc, char *argv[]){
     if (argc==4){
         window_size=atoll(argv[3]);
     }
-    if (window_size>50){
-	printf("Failed to allocate window memory\n");
-	fclose(fileptr);
-	return 1;
-    }
     if (window_size<1){
         printf("Window too small!\n");
 	fclose(fileptr);
