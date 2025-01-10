@@ -22,7 +22,8 @@ void insert_at_start(Listptr *list, double data){
     newnode->data = data;				//The data are inserted to the new node.
     newnode->next = *list;				//The pointer for the list is showing to the next position. 
     *list=newnode;					//The list is now showing to the next node.
-    return;
+    printf("%lf\n", newnode->data);
+     return;
 }
 //End of the function: insert_at_start
 
@@ -80,7 +81,7 @@ int main  (int argc, char *argv[]){
     Listptr list=NULL;
     while (fscanf(fileptr, "%lf", &i) == 1){
         insert_at_start(&list,i);
-	printf("%f ->", list->data);
+	printf("%f -> \n", list->data);
 	count++;
     }
     if (moving_average(list, window_size)!=1){
