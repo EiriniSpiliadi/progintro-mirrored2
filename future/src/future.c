@@ -80,6 +80,7 @@ int main  (int argc, char *argv[]){
     Listptr list=NULL;
     while (fscanf(fileptr, "%lf", &i) == 1){
         insert_at_start(&list,i);
+	printf("%f ->", list->data);
 	count++;
     }
     if (moving_average(list, window_size)!=1){
