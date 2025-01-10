@@ -30,13 +30,13 @@ void insert_at_start(Listptr *list, int data){
 //With this function, we are calculating the Simple Moving Average of certain numbers, given a specific window size (=a number that indicates the average that we are counting, starting 
 //from the end of tyhe series of numbers that are given).
 double moving_average(Listptr list, long long int window_size){
-    if (list == NULL ) {
-        return 0; // If the list is empty, return 0 as average
+    if (list == NULL ) {				// If the list is empty, 
+        return 0;     					// return 0 as average.
     }
     double sum = 0;
-    double count = 0;
+    int count = 0;
     double average;
-    Listptr current = list;
+    Listptr current = list;				//This command indicate 
     while (current != NULL && count<window_size) {
         sum += current->data; 
         count++; 
@@ -59,19 +59,27 @@ int main  (int argc, char *argv[]){
     if (fileptr == NULL) {
         // If the file cannot be opened, print an error and exit
         fprintf(stderr,"Failed to open this file\n");
+	fclose(fileptr);
         return 1;
     }
-    
+    if (fscanf(fileptr, "%d")==-1){
+	fprintf(stderr, "This file is empty!\n");
+	fclose(fileptr);
+	return 1;
+    }
+    fseek(fileptr, 0, SEEK_SET);
     long long int window_size=50; //Default window size
     if (argc==4){
         window_size=atoll(argv[3]);
     }
     if (window_size>50){
 	printf("Failed to allocate window memory\n");
+	fclose(fileptr);
 	return 1;
     }
     if (window_size<1){
         printf("Window too small!\n");
+	fclose(fileptr);
         return 1;
     }
 
@@ -81,7 +89,7 @@ int main  (int argc, char *argv[]){
         insert_at_start(&list,i);
     }
     if (moving_average(list, window_size)!=1){
-    printf("The moving average is: %f \n", moving_average(list, window_size));
+   	 printf(" %f \n", moving_average(list, window_size));
     }
     fclose(fileptr);
     free(list);
