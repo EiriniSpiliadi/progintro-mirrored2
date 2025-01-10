@@ -83,7 +83,7 @@ int main  (int argc, char *argv[]){
         insert_at_start(&list,i);
 	count++;
     }
-    if (count < window_size) {
+    if (count > window_size) {
         fprintf(stderr,"Window is too large!\n");
         fclose(fileptr);
         return 1; // Return 1 to indicate an error
