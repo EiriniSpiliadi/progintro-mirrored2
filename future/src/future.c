@@ -79,10 +79,12 @@ int main  (int argc, char *argv[]){
     double i;
     long long int count=0;
     Listptr list=NULL;
-    while (fscanf(fileptr, "%lf", &i) == 1){
+    while (feof(fileptr)==0){
+     if	(fscanf(fileptr, "%lf", &i)==1){
         insert_at_start(&list,i);
 	printf("%lld < %lld\n", count, window_size);
 	count++;
+     }O
     }
     printf("%f\n", i);
     if (count < window_size) {
