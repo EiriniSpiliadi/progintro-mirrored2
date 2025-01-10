@@ -52,7 +52,7 @@ int main  (int argc, char *argv[]){
         printf("Usage: %s <filename> [--window N (default: 50)]\n", argv[0]);
         return 1;
     }
-    FILE *fileptr = fopen("argv[1]", "r");
+    FILE *fileptr = fopen(argv[1], "r");
     if (fileptr == NULL) {
         // If the file cannot be opened, print an error and exit
         fprintf(stderr,"Failed to open this file\n");
