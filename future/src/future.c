@@ -94,7 +94,7 @@ int main  (int argc, char *argv[]){
         temp=temp->next;
     }
     if (moving_average(list, window_size)!=1){
-   	 printf(" %.2f \n", moving_average(list, window_size));
+   	 printf("%.2f \n", moving_average(list, window_size));
     }
     fclose(fileptr);
     free(list);
