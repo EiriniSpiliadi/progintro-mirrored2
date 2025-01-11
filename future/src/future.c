@@ -80,29 +80,31 @@ int main  (int argc, char *argv[]){			//The commands argc and argv are used in o
         return 1;					//and the program is terminated with the exit code: 1
     }
 
-    double i;
-    long long int count=0;
-    Listptr list=NULL, temp;
+    double i;						//Declaration of a variable that represents the data that are going to be inserted.
+    long long int count=0;				//Declaration of a variable that counts how many times the insertion has been accomplished.
+    Listptr list=NULL, temp;				//At the beginning, the list must be empty.
+							//The variable temp represents the node we are currently on (and it is temporary).
     while (feof(fileptr)==0){
-     if	(fscanf(fileptr, "%lf", &i)==1){
-        insert_at_start(&list,i);
-	count++;
+     if	(fscanf(fileptr, "%lf", &i)==1){		//If fscan is successful,
+        insert_at_start(&list,i);			//then the data i are inserted to the list, using the function: insert_at_start
+	count++;					//and the variable count is increased (+1).
      }
     }
-    if (count < window_size) {
+    if (count < window_size) {				//If the window size is larger than the window given,
         fprintf(stderr,"Window is too large!\n");
-        fclose(fileptr);
-        return 1; // Return 1 to indicate an error
+        fclose(fileptr);				//then the file closes
+        return 1; 					//and the program is terminated with the exit code: 1
     }
-    temp=list; 
-    while (temp!=NULL){
-        temp=temp->next;
+    temp=list; 						//This command indicates that the pointer concerning the list, is temporarily saved with the help of the variable:temp.
+    while (temp!=NULL){					//While the list is not empty,
+        temp=temp->next;				//the variable temp is showing to the next node.
     }
     if (moving_average(list, window_size)!=1){
-   	 printf("%.2f \n", moving_average(list, window_size));
+   	 printf("%.2f \n", moving_average(list, window_size));		//the moving average is printed.
     }
-    fclose(fileptr);
-    free(list);
-return 0;   
+    fclose(fileptr);					//the file closes
+    free(list);						//and we free the memory that we allocated. 
+return 0;   						//The program is terminated with the exit code: 0
 
 } 
+//End of the program
