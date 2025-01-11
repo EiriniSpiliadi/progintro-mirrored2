@@ -77,7 +77,7 @@ int main  (int argc, char *argv[]){
 
     double i;
     long long int count=0;
-    Listptr list=NULL;
+    Listptr list=NULL, temp;
     while (feof(fileptr)==0){
      if	(fscanf(fileptr, "%lf", &i)==1){
         insert_at_start(&list,i);
@@ -91,7 +91,11 @@ int main  (int argc, char *argv[]){
         fclose(fileptr);
         return 1; // Return 1 to indicate an error
     }
-    printf("%lf \n", list->data);
+    temp=list; 
+    while (temp!=NULL){
+        printf("%d ->", temp->data);
+        temp=temp->next;
+    }
     if (moving_average(list, window_size)!=1){
    	 printf(" %.2f \n", moving_average(list, window_size));
     }
