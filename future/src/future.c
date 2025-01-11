@@ -84,7 +84,6 @@ int main  (int argc, char *argv[]){
 	count++;
      }
     }
-    printf("%f\n", i);
     if (count < window_size) {
         fprintf(stderr,"Window is too large!\n");
         fclose(fileptr);
