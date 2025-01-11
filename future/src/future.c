@@ -81,7 +81,6 @@ int main  (int argc, char *argv[]){
     while (feof(fileptr)==0){
      if	(fscanf(fileptr, "%lf", &i)==1){
         insert_at_start(&list,i);
-	printf("%lld < %lld %f\n", count, window_size, i);
 	count++;
      }
     }
@@ -93,7 +92,6 @@ int main  (int argc, char *argv[]){
     }
     temp=list; 
     while (temp!=NULL){
-        printf("%f ->", temp->data);
         temp=temp->next;
     }
     if (moving_average(list, window_size)!=1){
