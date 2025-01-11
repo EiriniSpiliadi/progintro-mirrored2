@@ -34,23 +34,27 @@ double moving_average(Listptr list, long long int window_size){
     if (list == NULL ) {				// If the list is empty, 
         return 0;     					// return 0 as average.
     }
-    double sum = 0;
-    double average;
-    Listptr current = list;				//This command indicate 
-    long long int count=0;
-    while (count<window_size) {
-        sum += current->data;
-        current = current->next;
-	count++; 
+    double sum = 0;					//Declaration of a variable for the total
+    double average;					//Declaration of a variable for the average that we are going to calculate.
+    Listptr current = list;				//This command represents the current node that we are on.
+    long long int count=0;				//Declaration of a variable to save the number of nodes that exist.
+    while (count<window_size) {				//While the number of the nodes does not overtake the window size (given from the user)
+        sum += current->data;				//the total will be increased by data.
+        current = current->next;			//The current node will be now equaled to the next node
+	count++; 					//and number of nodes will be increased (+1).
     }
-    average= sum / window_size;
-    return average; 
+    average= sum / window_size;				//Calculation of the average. 
+    return average; 					//The average is returned to the main function.
 }
+//End of function: moving_average
 
-int main  (int argc, char *argv[]){
-    if (argc != 2 && argc!=4) {
+
+int main  (int argc, char *argv[]){			//The commands argc and argv are used in order to check how many numbers are provided by the user and 
+							//to list this arguments, respectively.
+    if (argc != 2 && argc!=4) {				//The arguments can be either 2 (the name of the program and the filename)
+							//or 4 (the name of the program, the filename, the word "window" and the size of the window).
         printf("Usage: %s <filename> [--window N (default: 50)]\n", argv[0]);
-        return 1;
+        return 1;					//Otherwise, the program should be terminated with the exit code: 1
     }
     FILE *fileptr = fopen(argv[1], "r");
     if (fileptr == NULL) {
@@ -66,13 +70,14 @@ int main  (int argc, char *argv[]){
     }
     fseek(fileptr, 0, SEEK_SET);
     long long int window_size=50; //Default window size
-    if (argc==4){
-        window_size=atoll(argv[3]);
+    if (argc==4){					//If the arguments are exactly 4,
+        window_size=atoll(argv[3]);			//then the fourth one, which will be the window size,   
+							//will be converted from string to long long integer, using the function: atoll.
     }
-    if (window_size<1){
-        fprintf(stderr,"Window too small!\n");
-	fclose(fileptr);
-        return 1;
+    if (window_size<1){					//If the window size is smaller than 1, 
+        fprintf(stderr,"Window too small!\n");		
+	fclose(fileptr);				//then the file closes
+        return 1;					//and the program is terminated with the exit code: 1
     }
 
     double i;
