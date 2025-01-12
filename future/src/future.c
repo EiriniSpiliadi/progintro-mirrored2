@@ -38,12 +38,18 @@ double moving_average(Listptr list, long long int window_size){
     double average;					//Declaration of a variable for the average that we are going to calculate.
     Listptr current = list;				//This command represents the current node that we are on.
     long long int count=0;				//Declaration of a variable to save the number of nodes that exist.
+    double* window = malloc(window_size * sizeof(double));
+    if (window == NULL) {
+        printf("Failed to allocate window memory\n");
+        return 1;  // Returning an error value to indicate failure
+    }
     while (count<window_size) {				//While the number of the nodes does not overtake the window size (given from the user)
         sum += current->data;				//the total will be increased by data.
         current = current->next;			//The current node will be now equaled to the next node
 	count++; 					//and number of nodes will be increased (+1).
     }
-    average= sum / window_size;				//Calculation of the average. 
+    average= sum / window_size;				//Calculation of the average.
+    free(window); 
     return average; 					//The average is returned to the main function.
 }
 //End of function: moving_average
