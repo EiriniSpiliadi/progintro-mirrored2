@@ -95,13 +95,13 @@ int main  (int argc, char *argv[]){			//The commands argc and argv are used in o
         fclose(fileptr);				//then the file closes
         return 1; 					//and the program is terminated with the exit code: 1
     }
+    printf("%.2f \n", moving_average(list, window_size));               //the moving average is printed.
     temp=list; 						//This command indicates that the pointer concerning the list, is temporarily saved with the help of the variable:temp.
     while (temp!=NULL){					//While the list is not empty,
 	Listptr temp_node = temp;
         temp=temp->next;				//the variable temp is showing to the next node.
 	free(temp_node);
     }
-    printf("%.2f \n", moving_average(list, window_size));		//the moving average is printed.
     fclose(fileptr);					//the file closes 
 return 0;   						//The program is terminated with the exit code: 0
 
