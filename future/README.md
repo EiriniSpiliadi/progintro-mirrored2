@@ -77,6 +77,13 @@ linux14:/home/users/sdi2400184/hw2-EiriniSpiliadi/future/src>/.future values.txt
 Window is too large!
 ```
 
+In addition, if you want to calculate the execution time of this program, you can do it by running the following command:
+```
+linux14:/home/users/sdi2400184/hw2-EiriniSpiliadi/future/src>time ./future values.txt --window 5
+17.40
+0.000u 0.002s 0:00.00 0.0%      0+0k 0+0io 0pf+0w
+```
+
 
 ### *5. BIBLIOGRAPHY/REFERENCES*
 - https://progintro.github.io/assets/pdf/hw2.pdf
