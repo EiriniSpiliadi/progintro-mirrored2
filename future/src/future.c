@@ -100,9 +100,7 @@ int main  (int argc, char *argv[]){			//The commands argc and argv are used in o
         temp=temp->next;				//the variable temp is showing to the next node.
         free(temp);
     }
-    if (moving_average(list, window_size)!=1){
-   	 printf("%.2f \n", moving_average(list, window_size));		//the moving average is printed.
-    }
+    printf("%.2f \n", moving_average(list, window_size));		//the moving average is printed.
     fclose(fileptr);					//the file closes 
 return 0;   						//The program is terminated with the exit code: 0
 
