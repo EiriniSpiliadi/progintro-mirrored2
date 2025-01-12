@@ -98,10 +98,10 @@ int main  (int argc, char *argv[]){			//The commands argc and argv are used in o
     temp=list; 						//This command indicates that the pointer concerning the list, is temporarily saved with the help of the variable:temp.
     while (temp!=NULL){					//While the list is not empty,
         temp=temp->next;				//the variable temp is showing to the next node.
-        free(temp);
     }
     printf("%.2f \n", moving_average(list, window_size));		//the moving average is printed.
-    fclose(fileptr);					//the file closes 
+    fclose(fileptr);					//the file closes
+    free(list); 
 return 0;   						//The program is terminated with the exit code: 0
 
 } 
