@@ -140,11 +140,11 @@ int main (int argc, char *argv[]){
     }
          // Run the TSP algorithm starting from city 0
     int result;
-    result= TSP(1, 0, n);  // Start from city 0 with bitmask 1 (only city 0 visited)
-    printf("%d \n", result);
     // Print the result
     printPath(n, cities);  // Print the path starting from city 0
-  
+    result= TSP(1, 0, n);  // Start from city 0 with bitmask 1 (only city 0 visited)
+    printf("Total cost: %d \n", result);
+
 return 0;
 }
   
