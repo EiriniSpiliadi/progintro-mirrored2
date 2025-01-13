@@ -6,7 +6,7 @@ int distance[64][64];
 int path[64][64];   //Path table to store next city 
 int visited_cities[64][64];
 
-int TSP(int pos, int bitmask, int n) {              //όπου n ο αριθμός των πολεων που δίνεται από τη main   
+int TSP(int bitmask, int pos, int n) {                 
                                                      //POSITION
 //BITMASK=indicates which cities have been visited. Each bit in bitmask reprsents a city. If bitmask==0, the city hasn't been visited
     // Base case: all cities visited, return to the starting city (city 0)
@@ -20,7 +20,6 @@ int TSP(int pos, int bitmask, int n) {              //όπου n ο αριθμό
     }
 
     int d = 10000000;  // Initialize answer with a large number
-    int next_city = 0;
     int i;
     int next_d=0;
     // Explore all possible next cities
@@ -28,17 +27,16 @@ int TSP(int pos, int bitmask, int n) {              //όπου n ο αριθμό
         // If city i hasn't been visited and i is not the current city
         if (i != pos && (bitmask & (1 << i)) == 0) {
             // Recursively calculate the minimum cost
-            next_d = distance[pos][i] + TSP(i, bitmask | (1 << i), n);
+            next_d = distance[pos][i] + TSP(bitmask | (1 << i), i, n);
             if (next_d < d) {
                 d = next_d;  // Update the minimum cost
-                next_city = i;  // Store the best next city to visit
+                path[bitmask][pos] =i;   // Store the best next city to visit
             }
         }
     }
 
     // Memoize the result for this state (current city and visited cities)
     visited_cities[pos][bitmask] = d;
-    path[pos][bitmask] = next_city;  // Store the next city in the path
     return d;
 }
 
@@ -50,23 +48,29 @@ int TSP(int pos, int bitmask, int n) {              //όπου n ο αριθμό
 //The bitwise OR operation ensures that the i-th city is added to the set of visited cities without altering other cities that have already been visited.
 
 
-void printPath(int first_city, char cities[64][100]) {
+void printPath(int n, char cities[64][100]) {
     int bitmask = 1;  // Start with the bitmask where only the start city is visited
-    int pos = first_city;
-    int total_cost=0;
+    int pos = 0;
+    long long int total_cost=0;
     int next_pos=0;
+    
+    printf("We will visit the cities in the following order:\n");
     printf("%s", cities[pos]);  // Print the starting city
     // Loop to visit the next cities in the optimal path
-    while (bitmask != (1 << first_city)) {
-        next_pos = path[pos][bitmask];  // Get the next city in the optimal path
-        total_cost += distance[pos][next_pos];  // Add the distance to the total cost
+    while (bitmask != (1 << n)-1) {
+        next_pos = path[bitmask][pos];  // Get the next city in the optimal path
+        long long int travel_cost = distance[pos][next_pos];  // Add the distance to the total cost
+        printf(" -(%lld)-> %s", travel_cost, cities[next_pos]);  // Print the distance and the next city
+        total_cost+=travel_cost;
         bitmask |= (1 << next_pos);  // Update the bitmask to include the new city
-        printf(" -(%d)-> %s", distance[pos][next_pos], cities[next_pos]);  // Print the distance and the next city
         pos = next_pos;  // Move to the next city
-        // Print the total cost
-    printf("\n");
     }
-    return;
+    //Adding the cost to return to the start city
+    long long int cost2=distance[pos][0];
+    printf("-(%lld)-> %s\n", cost2, cities[0]);
+    total_cost+=cost2;
+    printf("Total cost: %lld\n", total_cost);
+return;
 }
 
 int main (int argc, char *argv[]){
@@ -82,24 +86,17 @@ int main (int argc, char *argv[]){
         fprintf(stderr,"Failed to open this file\n");
         return 1;
     } 
-    char city1[100],city2[100];
-    long long int dist;
-    if (fscanf(fileptr, "%s-%s: %lld", city1, city2, &dist) ==-1){
-        fprintf(stderr, "This file is empty!\n");
-        fclose(fileptr);
-        return 1;
-    }
-    fseek(fileptr, 0, SEEK_SET);
-
     int i, j;
     for (i = 0; i < 64 ; i++) {
         for (j = 0; j < 64; j++) {
-            visited_cities[i][j]=-1;
+                visited_cities[i][j]=-1;
         }
     }
-   
-   
-    while (fscanf(fileptr, "%s-%s: %lld", city1, city2, &dist) != EOF){
+    char line[200];
+    while (fgets(line, sizeof(line), fileptr)!=NULL){
+        char city1[100],city2[100];
+        long long int dist;
+        if (fscanf(fileptr, "%[^-]-%[^:]: %lld", city1, city2, &dist)!=EOF){
         int position_1 = 0;
         int position_2 = 0;
         for (i=0; i<n; i++){
@@ -140,14 +137,14 @@ int main (int argc, char *argv[]){
         distance[position_2][position_1] = dist;  // Assuming the distance is symmetric  
     }
     fclose(fileptr);
+    }
          // Run the TSP algorithm starting from city 0
-    int result = TSP(0, 1, n);  // Start from city 0 with bitmask 1 (only city 0 visited)
-
+    int result;
+    result= TSP(1, 0, n);  // Start from city 0 with bitmask 1 (only city 0 visited)
+    printf("%d \n", result);
     // Print the result
-    printf("We will visit the cities in the following order:\n");
-    printPath(0, cities);  // Print the path starting from city 0
-    printf("Total cost: %d\n", result);
+    printPath(n, cities);  // Print the path starting from city 0
   
 return 0;
-}   
-
+}
+  
