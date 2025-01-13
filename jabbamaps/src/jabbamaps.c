@@ -60,16 +60,14 @@ void printPath(int n, char cities[64][100]) {
     while (bitmask != (1 << n)-1) {
         next_pos = path[bitmask][pos];  // Get the next city in the optimal path
         long long int travel_cost = distance[pos][next_pos];  // Add the distance to the total cost
-        printf("%s", cities[next_pos]);  // Print the distance and the next city
-        if (bitmask != (1 << n) - 2) { // Only print the arrow between cities (not after the last one)
-            printf(" -(%lld)-> ", travel_cost);
-        }
+        printf(" -(%lld)-> %s", travel_cost, cities[next_pos]);  // Print the distance and the next city
 	total_cost+=travel_cost;
         bitmask |= (1 << next_pos);  // Update the bitmask to include the new city
         pos = next_pos;  // Move to the next city
     }
     //Adding the cost to return to the start city
     long long int cost2=distance[pos][0];
+    printf("-(%lld)-> %s\n", cost2, cities[0]);
     total_cost+=cost2;
     printf("Total cost: %lld\n", total_cost);
 return;
