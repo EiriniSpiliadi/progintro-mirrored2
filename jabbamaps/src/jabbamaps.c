@@ -70,28 +70,30 @@ return;
 //End of (void) function: printPath
 
 
-int main (int argc, char *argv[]){
-    char cities[64][100];
-    int n=0;    //Number of cities
-    if (argc != 2){
-        printf("Usage: %s <filename>\n", argv[0]);
-        return 1;
+int main (int argc, char *argv[]){						//The commands argc and argv are used in order to check how many numbers are provided by the user and 
+										//to list this arguments, respectively.
+    char cities[64][100];							//This array is used in order to store the names of the cities (max:64) (each one has no more characters than 100)
+    int n=0;    								//Number of cities
+    if (argc != 2){								//The arguments that are provided from the user must be exactly 2: the file that we are going to compile and 
+	    									//the filename that we are going to use as out input.
+        printf("Usage: %s <filename>\n", argv[0]);				
+        return 1;								//Otherwise, the program should be terminated with the exit code: 1
     }
     FILE *fileptr = fopen(argv[1], "r");
-    if (fileptr == NULL) {
-        // If the file cannot be opened, print an error and exit
-        fprintf(stderr,"Failed to open this file\n");
-        return 1;
+    if (fileptr == NULL) {							// If the file cannot be opened, 
+        fprintf(stderr,"Failed to open this file\n");				//print the standard error message and 
+        return 1;								//and the //and the program is terminated with the exit code: 1
     } 
-    int i, j;
+    int i, j;									//Declaration of two variables, whih represent two counters.
     for (i = 0; i < 64 ; i++) {
         for (j = 0; j < 64; j++) {
-                visited_cities[i][j]=-1;
+                visited_cities[i][j]=-1;					//We initialize the array with the visited cities with the value -1.
         }
     }
-    char line[200];
-    while (fgets(line, sizeof(line), fileptr)!=NULL){
-        char city1[100],city2[100];
+    char line[200];								//This array represents how many lines does our file have.
+    while (fgets(line, sizeof(line), fileptr)!=NULL){				//The fgets function is used in order to read the given number of characters
+	    									// of a line from input stream and stores it into the specified string
+        char city1[100],city2[100];						//The format of the file is: city1-city2:distance. This means that teh 
         long long int dist;
         if (fscanf(fileptr, "%[^-]-%[^:]: %lld", city1, city2, &dist)!=EOF){
         int position_1 = 0;
