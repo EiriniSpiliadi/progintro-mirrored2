@@ -1,7 +1,8 @@
 /*File: jabbamaps.c*/
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+/*Author: Eirini Spiliadi*/
+/*This program describes the Travelling Salesman Problem, in other words we are trying to find the best way to visit every single city with the minimum kilometric cost.*/ 
+#include <stdio.h>	
+#include <string.h>	//This library is used for the functions: strcmp and strcpy
 int distance[64][64];	//Array, in which we store the data given from the file.
 int path[64][64];   //Path table to store next city 
 int visited_cities[64][64];	//Array, which stores how many times have we visited a city.
