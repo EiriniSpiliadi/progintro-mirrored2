@@ -82,7 +82,7 @@ int main (int argc, char *argv[]){						//The commands argc and argv are used in
     FILE *fileptr = fopen(argv[1], "r");
     if (fileptr == NULL) {							// If the file cannot be opened, 
         fprintf(stderr,"Failed to open this file\n");				//print the standard error message and 
-        return 1;								//and the //and the program is terminated with the exit code: 1
+        return 1;								//and the program is terminated with the exit code: 1
     } 
     int i, j;									//Declaration of two variables, whih represent two counters.
     for (i = 0; i < 64 ; i++) {
@@ -93,56 +93,53 @@ int main (int argc, char *argv[]){						//The commands argc and argv are used in
     char line[200];								//This array represents how many lines does our file have.
     while (fgets(line, sizeof(line), fileptr)!=NULL){				//The fgets function is used in order to read the given number of characters
 	    									// of a line from input stream and stores it into the specified string
-        char city1[100],city2[100];						//The format of the file is: city1-city2:distance. This means that teh 
-        long long int dist;
-        if (fscanf(fileptr, "%[^-]-%[^:]: %lld", city1, city2, &dist)!=EOF){
-        int position_1 = 0;
-        int position_2 = 0;
-        for (i=0; i<n; i++){
-            if(strcmp(city1, cities[i])==0){
-                position_1=i;
+        char city1[100],city2[100];						//The format of the file is: city1-city2:distance. This means that the arrays are used to store city1 and city2, respectively. 
+        long long int dist;							//Declaration of a variable representing the distance.
+        if (fscanf(fileptr, "%[^-]-%[^:]: %lld", city1, city2, &dist)!=EOF){	//fscanf is used to read the formatted input from the given file.
+        int position_1 = 0;							//Initializing the variable representing the position for the first city.
+        int position_2 = 0;							//Initializing the variable representing the position for the second city.
+        for (i=0; i<n; i++){							
+            if(strcmp(city1, cities[i])==0){					//If the first city that we read from the file and the city that we are currently checking are the same, 
+                position_1=i;							//then the position that we found this is i (we are going to check the next one)
                 break;
             }
         }
-        if (position_1 == 0 ) {
-            if (n < 64) {  // Ensure we don't exceed the array size
-                strcpy(cities[n], city1);
-                position_1 = n++;} 
+        if (position_1 == 0 ) {							//If, on the other hand, the position has not changed, which means that this city has not been visited before,  
+            if (n < 64) {  							//given the fact that the maximum size of our array is 64,
+                strcpy(cities[n], city1);					//then we copy this city to our array. 
+                position_1 = n++;} 						//This means that a city is added, which results to n++.
             else {
-                printf("Error: Maximum number of cities exceeded.\n");
-                return 1;  // Exit program if the number of cities exceeds the limit
+                printf("Maximum number of cities: 64\n");
+                return 1;  							//Otherwise, the program should be terminated with the exit code: 1
             }
         }
             // Find or add city2
-        for (i = 0; i < n; i++) {
-            if (strcmp(city2, cities[i]) == 0) {
-                position_2 = i;
+        for (i = 0; i < n; i++) {						
+            if (strcmp(city2, cities[i]) == 0) {				//Respectively, if the second city that we read from the file and the city that we are currently checking are the same,
+                position_2 = i;							//then the position that we found this is i (we are going to check the next one)
                 break;
             }
         }
         
-        if (position_2 == -1) {
-            if (n < 64) {  // Ensure we don't exceed the array size
-                strcpy(cities[n], city2);
-                position_2 = n++;
+        if (position_2 == 0) {							//If, on the other hand, the position has not changed, which means that this city has not been visited before, 
+            if (n < 64) {  							//given the fact that the maximum size of our array is 64,
+                strcpy(cities[n], city2);					//then we copy this city to our array. 
+                position_2 = n++;						//This means that a city is added, which results to n++.
             }
             else {
-                printf("Error: Maximum number of cities exceeded.\n");
-                return 1;  // Exit program if the number of cities exceeds the limit
+                printf("Maximum number of cities: 64\n");
+                return 1;  							//Otherwise, the program should be terminated with the exit code: 1
             }
         }
-        // Update distance between city1 and city2
-        distance[position_1][position_2] = dist;
-        distance[position_2][position_1] = dist;  // Assuming the distance is symmetric  
+        distance[position_1][position_2] = dist;				// Then, we should update distance between city1 and city2
+        distance[position_2][position_1] = dist;  				// given the fact that the distance is symmetric.  
     }
-    fclose(fileptr);
+    fclose(fileptr);								//The file closes.
     }
-         // Run the TSP algorithm starting from city 0
-    int result;
-    result= TSP(1, 0, n);  // Start from city 0 with bitmask 1 (only city 0 visited)
-    printf("Total cost: %d \n", result);
-    // Print the result
-    printPath(n, cities);  // Print the path starting from city 0
-return 0;
+    int result;									//Declaration of a variable representing the expected result.		
+    result= TSP(1, 0, n);   							// We are now running the TSP algorithm starting from city 0 with bitmask 1 (only city 0 visited)
+    printf("Total cost: %d \n", result);					// The result is printed.		
+    printPath(n, cities);  							// The path starting from city 0 is printed
+return 0;									// and the program terminates with exit code: 0.
 }
-  
+//End of program
