@@ -42,7 +42,7 @@ int TSP(int bitmask, int pos, int n) {      //The variable pos indicates the pos
     visited_cities[pos][bitmask] = d;		 // Then, we store the above result for the current city in the array visited cities.
     return d;					// and we return this distance.
 }
-
+//End of function: TSP
 
 void printPath(int n, char cities[64][100]) {		//The variable n represents the number of cities(given from the main function)
 							//The array cities[64][100] stores the names of the cities (max:64) (each one has no more characters than 100)
@@ -51,24 +51,24 @@ void printPath(int n, char cities[64][100]) {		//The variable n represents the n
     long long int total_cost=0;				//Declaration of a variable to calculate the total cost.
     int next_pos=0;					//This variable represents our next position.
     
-    printf("We will visit the cities in the following order:\n");
-    printf("%s", cities[pos]);  // Print the starting city
-    // Loop to visit the next cities in the optimal path
-    while (bitmask != (1 << n)-1) {
-        next_pos = path[bitmask][pos];  // Get the next city in the optimal path
-        long long int travel_cost = distance[pos][next_pos];  // Add the distance to the total cost
-        printf(" -(%lld)-> %s", travel_cost, cities[next_pos]);  // Print the distance and the next city
-	total_cost+=travel_cost;
-        bitmask |= (1 << next_pos);  // Update the bitmask to include the new city
-        pos = next_pos;  // Move to the next city
+    printf("We will visit the cities in the following order:\n");		//The message that we want is printed.
+    printf("%s", cities[pos]);  						//The starting city is printed.
+    while (bitmask != (1 << n) -1) {			// This while statement is used in order to visit the next cities in the optimal path
+        next_pos = path[bitmask][pos]; 			// Get the next city in the path that we want to be printed.
+        long long int travel_cost = distance[pos][next_pos];  			// Adding the current distance to the total cost
+        printf(" -(%lld)-> %s", travel_cost, cities[next_pos]);  		// The distance and the next city are printed.
+	total_cost+=travel_cost;						//The travel_cost will be added to the total_cost
+        bitmask |= (1 << next_pos);  						//Updating the bitmask to include the new city
+        pos = next_pos;  						        // Moving on to the next city
     }
-    //Adding the cost to return to the start city
-    long long int cost2=distance[pos][0];
-    printf("-(%lld)-> %s\n", cost2, cities[0]);
-    total_cost+=cost2;
-    printf("Total cost: %lld\n", total_cost);
+    long long int cost2=distance[pos][0];					//Adding the cost to return to the first city
+    printf("-(%lld)-> %s\n", cost2, cities[0]);					//The cost of this specific city from the starting point is printed.
+    total_cost+=cost2;								//The cost of this specific city from the starting point is added to the total cost.
+    printf("Total cost: %lld\n", total_cost);					//The total cost is printed.
 return;
 }
+//End of (void) function: printPath
+
 
 int main (int argc, char *argv[]){
     char cities[64][100];
