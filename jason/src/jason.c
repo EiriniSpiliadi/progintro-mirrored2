@@ -295,3 +295,17 @@ char * response(const char * prompt) {
     SSL_CTX_free(ctx);
     return response;
 }
+
+
+
+#include <stdio.h>
+
+
+
+
+
+
+
+int main (int argc, char *argv[]){
+	if (argc!=2 && arg 
+c
