@@ -2,50 +2,46 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-int distance[64][64];
+int distance[64][64];	//Array, in which we store the data given from the file.
 int path[64][64];   //Path table to store next city 
-int visited_cities[64][64];
+int visited_cities[64][64];	//Array, which stores how many times have we visited a city.
 
-int TSP(int bitmask, int pos, int n) {                 
-                                                     //POSITION
-//BITMASK=indicates which cities have been visited. Each bit in bitmask reprsents a city. If bitmask==0, the city hasn't been visited
-    // Base case: all cities visited, return to the starting city (city 0)
-    if (bitmask == ((1 << n ) - 1)) {
-        return distance[pos][0];  // Complete the round trip to the starting city
+
+//The following function is called: TSP.
+//This function is used to check if a city has been visited.
+int TSP(int bitmask, int pos, int n) {      //The variable pos indicates the position that we are on.
+//The variable bitmask indicates which cities have been visited. Each bit in bitmask reprsents a city. If bitmask==0, the city hasn't been visited.
+//The variable n represents how many cities are there.
+    if (bitmask == ((1 << n ) - 1)) {		//If bitmask is equaled to (1<<n)-1 [which means that we move to the city (1<<n)-1] {(1<<n)--> left shift}
+	    					//The purpose of the operation(1<<i) is to mark city i as visited
+        return distance[pos][0];  		// Complete the trip going to the starting city
+    }
+    if (visited_cities[pos][bitmask] != -1) {	// If this state has already been computed, 
+        return visited_cities[pos][bitmask];	// return it as it is.
     }
 
-    // If this state has already been computed, return the stored result
-    if (visited_cities[pos][bitmask] != -1) {
-        return visited_cities[pos][bitmask];
-    }
-
-    int d = 10000000;  // Initialize answer with a large number
-    int i;
-    int next_d=0;
+    int d = 10000000;  				// We initialize our answer with a large number (in order to find the minimum).
+    int i;					//Decleration of a counter.
+    int next_d=0;				//Declaration of a variable for the next distance that we are going to concern, if this distance is smaller from our first(d)
     // Explore all possible next cities
     for (i = 0; i < n; i++) {
-        // If city i hasn't been visited and i is not the current city
-        if (i != pos && (bitmask & (1 << i)) == 0) {
-            // Recursively calculate the minimum cost
-            next_d = distance[pos][i] + TSP(bitmask | (1 << i), i, n);
-            if (next_d < d) {
-                d = next_d;  // Update the minimum cost
-                path[bitmask][pos] =i;   // Store the best next city to visit
+        if (i != pos && (bitmask & (1 << i)) == 0) {	 // If city i hasn't been visited and i is not the current city
+							//(The purpose of the operation(1<<i) is to mark city i as visited)
+            next_d = distance[pos][i] + TSP(bitmask | (1 << i), i, n);		 // we are calculating the minimum cost recursively.
+										//The symbol | represents the operation OR Bitwise
+	    //The bitwise OR operation ensures that the i-th city is added to the set of visited cities without altering other cities that have already been visited.
+	    //bitmask | (1 << i) modifies the bitmask by setting the i-th bit to 1, which indicates that city i has been visited
+	    //The expression TSP(i, bitmask | (1 << i)); is used to recursively solve the TSP problem by moving to city i and updating the bitmask to indicate that city i has been visited.
+            if (next_d < d) {						// If the distance that we found is smaller from our first,
+                d = next_d;  			// Update the minimum cost
+                path[bitmask][pos] =i;   	// Then, we store the next city that we are going to visit
             }
         }
     }
 
-    // Memoize the result for this state (current city and visited cities)
-    visited_cities[pos][bitmask] = d;
-    return d;
+    visited_cities[pos][bitmask] = d;		 // Then, we store the above result for the current city in the array visited cities.
+    return d;					// and we return this distance.
 }
-
-//The purpose of the operation(1<<i) is to mark city i as visited.
-//The symbol | represents the operation OR Bitwise
-//bitmask | (1 << i) modifies the bitmask by setting the i-th bit to 1, which indicates that city i has been visited
-//The TSP Function is basically used to check if a city has been visited
-//The expression TSP(i, bitmask | (1 << i)); is used to recursively solve the TSP problem by moving to city i and updating the bitmask to indicate that city i has been visited.
-//The bitwise OR operation ensures that the i-th city is added to the set of visited cities without altering other cities that have already been visited.
 
 
 void printPath(int n, char cities[64][100]) {
