@@ -299,13 +299,36 @@ char * response(const char * prompt) {
 
 
 #include <stdio.h>
+#include <string.h>
 
 
 
 
 
 
+int main (int argc, char *argv[]){		//The commands argc and argv are used in order to check how many numbers are provided by the user and 
+						//to list this arguments, respectively.
+	if (argc!=2 && argc!=3){		//The arguments must be either 2 or 3: the name of the file that we are going to compile, the mode that the user is going to choose (extraction or conversation)
+						//and if the mode is: Exrtaction, a JSON file.
+		printf("Usage: %s -mode (<JSON File> only for the extraction mode)\n", argv[0]);  
+		return 1;			//Otherwise, the program terminates with exit code: 1.
+	}
+	if (strcmp(argv[1], "extraction")!=0 && strcmp(argv[1], "bot")!=0){
+		printf("First argument must be: 'extraction' or 'bot'\n");
+		return 1; 
+	}
+	if (strcmp(argv[1], "extraction")==0)){
+		FILE *fileptr=fopen(argv[2], "r");
+		if (fileptr == NULL) {				// If the file cannot be opened, 
+        		fprintf(stderr,"Failed to open this file\n");	//print the standard error message 
+       			 return 1;					//and the program is terminated with the exit code: 1
+    		}
+	}
+	printf("What would you like to know?\n);
+	ch=getchar();
+	while (ch!=EOF){
+		printf("What would you like to know?\n");
+	}
+return 0;
+}
 
-int main (int argc, char *argv[]){
-	if (argc!=2 && arg 
-c
