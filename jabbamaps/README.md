@@ -39,24 +39,84 @@ What is more, in this program, the following commands are also used:
 
 -**fgets**: The fgets() function is used to read the given number of characters of a line from input stream and stores it into the specified string.
 
+### *3. USAGE*
+Τhe following command compiles the program into code:
+```
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src> gcc -m32 -Ofast -Wall -Wextra -Werror -pedantic -o jabbamaps jabbamaps.c
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src> ./jabbamaps 
+```
+After using the second command, you need to also provide the program with a file. Otherwise, the following message will be printed:
+Usage: ./jabbamaps <filename> 
 
+### *4. DEMO*
+After compiling the program, you can run it. 
+```
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src> ./jabbamaps 
+Usage: ./jabbamaps <filename>
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src> echo $?
+1
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src> cat map.txt
+Athens-Kastoria: 467
+Athens-Alexandroupoli: 800
+Athens-Corinth: 82
+Athens-Grevena: 403
+Kastoria-Grevena: 76
+Kastoria-Corinth: 487
+Kastoria-Alexandroupoli: 488
+Grevena-Alexandroupoli: 463
+Grevena-Corinth: 418
+Alexandroupoli-Corinth: 830
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src>./jabbamaps map.txt
+We will visit the cities in the following order:
+Athens -(82)-> Corinth -(418)-> Grevena -(76)-> Kastoria -(488)-> Alexandroupoli
+Total cost: 1064
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src> echo $?
+0
+```
 
+In addition, if you want to calculate the execution time of this program, you can do it by running the following command:
+```
+linux28:/home/users/sdi2400184/hw2-EiriniSpiliadi/jabbamaps/src> time ./jabbamaps map.txt
+We will visit the cities in the following order:
+Athens -(82)-> Corinth -(418)-> Grevena -(76)-> Kastoria -(488)-> Alexandroupoli
+Total cost: 1064
+0.000u 0.003s 0:00.00 0.0%      0+0k 0+0io 0pf+0w
+```
 
+### *5. BIBLIOGRAPHY/REFERENCES*
 
+- https://progintro.github.io/assets/pdf/hw2.pdf
 
+- https://www.geeksforgeeks.org/c-fopen-function-with-examples/
 
+- https://www.geeksforgeeks.org/scanf-and-fscanf-in-c/
 
-https://progintro.github.io/assets/pdf/hw2.pdf
-https://www.geeksforgeeks.org/c-program-to-sort-an-array-in-ascending-order/
-https://www.geeksforgeeks.org/fprintf-in-c/
-https://www.geeksforgeeks.org/scanf-and-fscanf-in-c/
-https://www.geeksforgeeks.org/c-fopen-function-with-examples/
-https://github.com/progintro/data/blob/main/text/tatooine.txt
-https://sahebg.github.io/computersceince/travelling-salesman-problem-c-program/
+- https://www.geeksforgeeks.org/command-line-arguments-in-c-cpp/
 
+-  https://www.geeksforgeeks.org/what-is-readme-md-file/?source=post_page-----8aad4e4e2a15--------------------------------#contents-of-readme-file
 
+- https://www.geeksforgeeks.org/fseek-in-c-with-example/
 
-GIA TO FUTURE: https://www.geeksforgeeks.org/program-to-find-simple-moving-average-set-2/
+- https://www.geeksforgeeks.org/fclose-function-in-c/
 
+- https://www.tutorialspoint.com/c_standard_library/c_function_feof.htm
 
-https://www.geeksforgeeks.org/shortest-path-algorithm-in-c/
+- https://www.geeksforgeeks.org/c-program-to-sort-an-array-in-ascending-order/
+
+- https://www.geeksforgeeks.org/fprintf-in-c/
+
+- https://github.com/progintro/data/blob/main/text/tatooine.txt
+  
+- https://sahebg.github.io/computersceince/travelling-salesman-problem-c-program/
+
+- https://www.geeksforgeeks.org/shortest-path-algorithm-in-c
+
+- https://www.geeksforgeeks.org/fgets-function-in-c/
+
+- https://www.geeksforgeeks.org/travelling-salesman-problem-implementation-using-backtracking/
+
+- https://www.geeksforgeeks.org/traveling-salesman-problem-tsp-implementation/
+
+- https://www.w3schools.com/c/ref_stdio_sscanf.php
+
+- https://www.geeksforgeeks.org/multidimensional-arrays-in-c/
