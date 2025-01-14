@@ -111,3 +111,7 @@ linux14:/home/users/sdi2400184/hw2-EiriniSpiliadi/future/src>time ./future value
 - https://www.geeksforgeeks.org/fclose-function-in-c/
 
 - https://www.tutorialspoint.com/c_standard_library/c_function_feof.htm
+
+- https://www.geeksforgeeks.org/program-to-find-simple-moving-average-set-2/
+
+- https://www.geeksforgeeks.org/fprintf-in-c/
