@@ -46,10 +46,10 @@ int TSP(int bitmask, int pos, int n) {      //The variable pos indicates the pos
 
 void printPath(int n, char cities[64][100]) {		//The variable n represents the number of cities(given from the main function)
 							//The array cities[64][100] stores the names of the cities (max:64) (each one has no more characters than 100)
-    int bitmask = 1;  // Start with the bitmask where only the start city is visited
-    int pos = 0;
-    long long int total_cost=0;
-    int next_pos=0;
+    int bitmask = 1;  					//Start with the bitmask where only the start city is visited
+    int pos = 0;					//This variable represents the position we are on. 
+    long long int total_cost=0;				//Declaration of a variable to calculate the total cost.
+    int next_pos=0;					//This variable represents our next position.
     
     printf("We will visit the cities in the following order:\n");
     printf("%s", cities[pos]);  // Print the starting city
