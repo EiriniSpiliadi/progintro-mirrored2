@@ -62,26 +62,26 @@ int main  (int argc, char *argv[]){			//The commands argc and argv are used in o
         printf("Usage: %s <filename> [--window N (default: 50)]\n", argv[0]);
         return 1;					//Otherwise, the program should be terminated with the exit code: 1
     }
-    FILE *fileptr = fopen(argv[1], "r");
-    if (fileptr == NULL) {
-        // If the file cannot be opened, print an error and exit
-        fprintf(stderr,"Failed to open this file\n");
-        return 1;
+    FILE *fileptr = fopen(argv[1], "r");		//A file, which will be our second argument, is opened in read mode. 
+    if (fileptr == NULL) {				// If the file cannot be opened, 
+        fprintf(stderr,"Failed to open this file\n");	//print the standard error message 
+        return 1;					//and the program is terminated with the exit code: 1
     }
-    int j;
-    if (fscanf(fileptr, "%d", &j)==-1){
-	fprintf(stderr, "This file is empty!\n");
-	fclose(fileptr);
+    int j;						//Declaration of a counter.
+    if (fscanf(fileptr, "%d", &j)==-1){			//fscanf is used to read the formatted input from the given file.
+	    						//If the file is empty,
+	fprintf(stderr, "This file is empty!\n");	//print the standard error message  
+	fclose(fileptr);				//close the file and 
 	return 1;
     }
-    fseek(fileptr, 0, SEEK_SET);
+    fseek(fileptr, 0, SEEK_SET);			//We start the procedure of reading a file all over again.
     long long int window_size=50; //Default window size
     if (argc==4){					//If the arguments are exactly 4,
         window_size=atoll(argv[3]);			//then the fourth one, which will be the window size,   
 							//will be converted from string to long long integer, using the function: atoll.
     }
     if (window_size<1){					//If the window size is smaller than 1, 
-        fprintf(stderr,"Window too small!\n");		
+        fprintf(stderr,"Window too small!\n");		//print the standard error message 
 	fclose(fileptr);				//then the file closes
         return 1;					//and the program is terminated with the exit code: 1
     }
@@ -102,10 +102,10 @@ int main  (int argc, char *argv[]){			//The commands argc and argv are used in o
         return 1; 					//and the program is terminated with the exit code: 1
     }
     if (moving_average(list, window_size)!=1){
-    	printf("%.2f \n", moving_average(list, window_size));               //the moving average is printed.
+    	printf("%.2f \n", moving_average(list, window_size));            //the moving average is printed.
     }
     else{
-    	printf("Failed to allocate window memory\n");
+    	printf("Failed to allocate window memory\n");			//otherwise, the program could not allocate the size of the window
     }
     temp=list; 						//This command indicates that the pointer concerning the list, is temporarily saved with the help of the variable:temp.
     while (temp!=NULL){					//While the list is not empty,
